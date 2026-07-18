@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>계산기(Calculator)</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1c1c1c 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  h1 {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .calculator {
+    width: 100%;
+    max-width: 480px;
+    background: linear-gradient(160deg, #2a2a2a 0%, #111111 100%);
+    border-radius: 24px;
+    padding: 22px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+
+  .display {
+    background: #000000;
+    border-radius: 16px;
+    padding: 26px 20px;
+    margin-bottom: 18px;
+    text-align: right;
+    overflow: hidden;
+  }
+
+  .display .prev {
+    color: #cfcfcf;
+    font-size: 1.15rem;
+    font-weight: 700;
+    min-height: 1.4rem;
+    word-break: break-all;
+  }
+
+  .display .current {
+    color: #ffffff;
+    font-size: 2.9rem;
+    font-weight: 800;
+    word-break: break-all;
+    line-height: 1.25;
+  }
+
+  .mode-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+  }
+
+  .mode-btn {
+    background: #2e2e2e;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 14px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sci-buttons, .buttons {
+    display: grid;
+    gap: 10px;
+  }
+
+  .sci-buttons {
+    grid-template-columns: repeat(5, 1fr);
+    margin-bottom: 10px;
+  }
+
+  .buttons {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  button {
+    border: none;
+    border-radius: 14px;
+    font-size: 1.3rem;
+    padding: 18px 0;
+    cursor: pointer;
+    background: #2e2e2e;
+    color: #ffffff;
+    font-weight: 700;
+    transition: transform 0.08s ease, background 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .sci-buttons button {
+    font-size: 1.1rem;
+    padding: 14px 0;
+    background: #3a3a3a;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  button:active {
+    transform: scale(0.94);
+  }
+
+  .btn-op {
+    background: #CC5500;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1.7rem;
+  }
+
+  .btn-number {
+    font-size: 1.7rem;
+    font-weight: 800;
+  }
+
+  .btn-equal {
+    background: #ffffff;
+    color: #111111;
+    font-weight: 800;
+    font-size: 1.9rem;
+  }
+
+  button:hover {
+    background: #4a4a4a;
+    transform: translateY(-2px);
+  }
+
+  .sci-buttons button:hover {
+    background: #4a4a4a;
+  }
+
+  .btn-op:hover {
+    background: #E06600;
+  }
+
+  .btn-equal:hover {
+    background: #f0f0f0;
+    color: #111111;
+  }
+
+  .mode-btn:hover {
+    background: #454545;
+  }
+
+  .btn-zero {
+    grid-column: span 2;
+  }
+
+  .btn-equal-wide {
+    grid-column: span 4;
+  }
+
+  footer {
+    width: 100%;
+    max-width: 480px;
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .footer-line {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 8px;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 300;
+    white-space: nowrap;
+  }
+
+  .footer-line + .footer-line {
+    margin-top: 2px;
+  }
+
+  .footer-line .dot {
+    color: #ffffff;
+    font-weight: 300;
+  }
+
+  .footer-line .yt {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .footer-line .yt:hover {
+    opacity: 0.85;
+  }
+
+  .footer-line .yt svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .footer-line .tagline {
+    font-style: italic;
+    color: #ffffff;
+    font-weight: 300;
+  }
+
+  @media (max-width: 420px) {
+    .footer-line {
+      font-size: 0.58rem;
+      gap: 4px 6px;
+    }
+    .footer-line .yt svg {
+      width: 11px;
+      height: 11px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .display .current {
+      font-size: 2.3rem;
+    }
+    button {
+      padding: 15px 0;
+      font-size: 1.15rem;
+    }
+    .btn-number {
+      font-size: 1.5rem;
+    }
+    .btn-op {
+      font-size: 1.5rem;
+    }
+    .btn-equal {
+      font-size: 1.6rem;
+    }
+    .sci-buttons button {
+      font-size: 0.95rem;
+      padding: 12px 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>계산기(Calculator)</h1>
+
+<div class="calculator">
+  <div class="mode-row">
+    <button class="mode-btn" id="angleModeBtn" onclick="toggleAngleMode()">DEG</button>
+  </div>
+
+  <div class="display">
+    <div class="prev" id="prevDisplay"></div>
+    <div class="current" id="currentDisplay">0</div>
+  </div>
+
+  <div class="sci-buttons">
+    <button onclick="applyUnary('sin')">sin</button>
+    <button onclick="applyUnary('cos')">cos</button>
+    <button onclick="applyUnary('tan')">tan</button>
+    <button onclick="applyUnary('sqrt')">√</button>
+    <button onclick="applyUnary('square')">x²</button>
+
+    <button onclick="applyUnary('log')">log</button>
+    <button onclick="applyUnary('ln')">ln</button>
+    <button onclick="applyUnary('inv')">1/x</button>
+    <button onclick="chooseOperator('^')">xʸ</button>
+    <button onclick="applyUnary('percent')">%</button>
+
+    <button onclick="insertConstant('pi')">π</button>
+    <button onclick="insertConstant('e')">e</button>
+    <button onclick="toggleSign()">±</button>
+    <button onclick="clearAll()">AC</button>
+    <button onclick="deleteLast()">DEL</button>
+  </div>
+
+  <div class="buttons">
+    <button class="btn-number" onclick="appendNumber('7')">7</button>
+    <button class="btn-number" onclick="appendNumber('8')">8</button>
+    <button class="btn-number" onclick="appendNumber('9')">9</button>
+    <button class="btn-op" onclick="chooseOperator('÷')">÷</button>
+
+    <button class="btn-number" onclick="appendNumber('4')">4</button>
+    <button class="btn-number" onclick="appendNumber('5')">5</button>
+    <button class="btn-number" onclick="appendNumber('6')">6</button>
+    <button class="btn-op" onclick="chooseOperator('×')">×</button>
+
+    <button class="btn-number" onclick="appendNumber('1')">1</button>
+    <button class="btn-number" onclick="appendNumber('2')">2</button>
+    <button class="btn-number" onclick="appendNumber('3')">3</button>
+    <button class="btn-op" onclick="chooseOperator('-')">-</button>
+
+    <button class="btn-number btn-zero" onclick="appendNumber('0')">0</button>
+    <button class="btn-number" onclick="appendNumber('.')">.</button>
+    <button class="btn-op" onclick="chooseOperator('+')">+</button>
+
+    <button class="btn-equal btn-equal-wide" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-line">
+    <span>© Produced by You Seungoh.</span>
+    <span class="dot">·</span>
+    <span>yso21@naver.com</span>
+  </div>
+  <div class="footer-line">
+    <a class="yt" href="https://youtube.com/@pianocanvas" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.4 3.5 12 3.5 12 3.5s-7.4 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c2 .6 9.4.6 9.4.6s7.4 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.5V8.5L15.8 12z"/></svg>
+      youtube.com/@pianocanvas
+    </a>
+    <span class="dot">·</span>
+    <span class="tagline">healing Pop Music</span>
+  </div>
+</footer>
+
+<script>
+  let currentValue = '0';
+  let previousValue = '';
+  let operator = null;
+  let shouldResetScreen = false;
+  let angleMode = 'deg';
+
+  function updateDisplay() {
+    document.getElementById('currentDisplay').textContent = currentValue;
+    document.getElementById('prevDisplay').textContent =
+      previousValue && operator ? previousValue + ' ' + operator : '';
+  }
+
+  function appendNumber(num) {
+    if (shouldResetScreen) {
+      currentValue = '0';
+      shouldResetScreen = false;
+    }
+    if (num === '.' && currentValue.includes('.')) return;
+    if (currentValue === '0' && num !== '.') {
+      currentValue = num;
+    } else {
+      currentValue += num;
+    }
+    updateDisplay();
+  }
+
+  function insertConstant(name) {
+    const value = name === 'pi' ? Math.PI : Math.E;
+    currentValue = trimNumber(value);
+    shouldResetScreen = true;
+    updateDisplay();
+  }
+
+  function chooseOperator(op) {
+    if (operator !== null && !shouldResetScreen) {
+      calculate();
+    }
+    previousValue = currentValue;
+    operator = op;
+    shouldResetScreen = true;
+    updateDisplay();
+  }
+
+  function calculate() {
+    if (operator === null || shouldResetScreen) return;
+    const prev = parseFloat(previousValue);
+    const curr = parseFloat(currentValue);
+    let result;
+
+    switch (operator) {
+      case '+':
+        result = prev + curr;
+        break;
+      case '-':
+        result = prev - curr;
+        break;
+      case '×':
+        result = prev * curr;
+        break;
+      case '÷':
+        result = curr === 0 ? '0으로 나눌 수 없음' : prev / curr;
+        break;
+      case '^':
+        result = Math.pow(prev, curr);
+        break;
+      default:
+        return;
+    }
+
+    currentValue = typeof result === 'number' ? trimNumber(result) : result;
+
+    operator = null;
+    previousValue = '';
+    shouldResetScreen = true;
+    updateDisplay();
+  }
+
+  function applyUnary(fn) {
+    const val = parseFloat(currentValue);
+    let result;
+    const rad = angleMode === 'deg' ? val * Math.PI / 180 : val;
+
+    switch (fn) {
+      case 'sin':
+        result = Math.sin(rad);
+        break;
+      case 'cos':
+        result = Math.cos(rad);
+        break;
+      case 'tan':
+        result = Math.tan(rad);
+        break;
+      case 'sqrt':
+        result = val < 0 ? '오류' : Math.sqrt(val);
+        break;
+      case 'square':
+        result = val * val;
+        break;
+      case 'log':
+        result = val <= 0 ? '오류' : Math.log10(val);
+        break;
+      case 'ln':
+        result = val <= 0 ? '오류' : Math.log(val);
+        break;
+      case 'inv':
+        result = val === 0 ? '오류' : 1 / val;
+        break;
+      case 'percent':
+        result = val / 100;
+        break;
+      default:
+        return;
+    }
+
+    currentValue = typeof result === 'number' ? trimNumber(result) : result;
+    shouldResetScreen = true;
+    updateDisplay();
+  }
+
+  function trimNumber(num) {
+    const rounded = Math.round(num * 1e10) / 1e10;
+    return rounded.toString();
+  }
+
+  function clearAll() {
+    currentValue = '0';
+    previousValue = '';
+    operator = null;
+    shouldResetScreen = false;
+    updateDisplay();
+  }
+
+  function deleteLast() {
+    if (currentValue.length === 1) {
+      currentValue = '0';
+    } else {
+      currentValue = currentValue.slice(0, -1);
+    }
+    updateDisplay();
+  }
+
+  function toggleSign() {
+    if (currentValue === '0') return;
+    currentValue = currentValue.startsWith('-')
+      ? currentValue.slice(1)
+      : '-' + currentValue;
+    updateDisplay();
+  }
+
+  function toggleAngleMode() {
+    angleMode = angleMode === 'deg' ? 'rad' : 'deg';
+    document.getElementById('angleModeBtn').textContent = angleMode.toUpperCase();
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key >= '0' && e.key <= '9') appendNumber(e.key);
+    else if (e.key === '.') appendNumber('.');
+    else if (e.key === '+') chooseOperator('+');
+    else if (e.key === '-') chooseOperator('-');
+    else if (e.key === '*') chooseOperator('×');
+    else if (e.key === '/') { e.preventDefault(); chooseOperator('÷'); }
+    else if (e.key === 'Enter' || e.key === '=') calculate();
+    else if (e.key === 'Backspace') deleteLast();
+    else if (e.key === 'Escape') clearAll();
+  });
+</script>
+
+</body>
+</html>
